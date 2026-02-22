@@ -1,0 +1,10 @@
+-include .env
+.PHONY: build deploy-sepolia test
+
+build:; forge build
+
+deploy-sepolia:
+	forge script script/Deploy.s.sol:DeployScript --rpc-url $(SEPOLIA_RPC_URL) --private-key $(PRIVATE_KEY) --broadcast
+
+test:
+	forge test
